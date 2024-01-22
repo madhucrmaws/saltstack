@@ -474,6 +474,7 @@ def managed(name, enabled=True, **kwargs):
     enabled
         Designates the state of this interface.
     """
+
     # For this function we are purposefully overwriting a bif
     # to enhance the user experience. This does not look like
     # it will cause a problem. Just giving a heads up in case
@@ -599,8 +600,8 @@ def managed(name, enabled=True, **kwargs):
         interfaces = salt.utils.network.interfaces()
 
         # Check the interface current status
-        if name.split(':')[0] in interfaces:
-            interface_status = interfaces[name.split(':')[0]].get('up')
+        if name.split(":")[0] in interfaces:
+            interface_status = interfaces[name.split(":")[0]].get("up")
         else:
             interface_status = False
 
