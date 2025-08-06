@@ -38044,10 +38044,10 @@ and parameters are frequently changed in the Salt Master\(aqs configuration
 file(s).
 .sp
 The Salt Master generates a new AES key to encrypt its publications at certain
-events such as a Master restart or the removal of a Minion key.  If you are
-encountering this problem of too many minions re\-authing against the Master,
-you will need to recalibrate your setup to reduce the rate of events like a
-Master restart or Minion key removal (\fBsalt\-key \-d\fP).
+events such as a Master restart or the removal/rejection of a Minion key. If you
+are encountering this problem of too many minions re-authing against the Master,
+you will need to recalibrate your setup to reduce the rate of events like a Master
+restart, Minion key removal (salt-key -d) or Minion key rejection (salt-key -r).
 .sp
 When the Master generates a new AES key, the minions aren\(aqt notified of this
 but will discover it on the next pub job they receive. When the Minion
@@ -85365,8 +85365,12 @@ Accepts all pending keys.
 .INDENT 0.0
 .TP
 .B \-r REJECT, \-\-reject=REJECT
-Reject the specified public key (use \-\-include\-all to match accepted keys
-in addition to pending keys). Globs are supported.
+-r REJECT, --reject=REJECT
+Reject the specified public key (use --include-all to match accepted keys in addition
+ to pending keys). Globs are supported.
+It may cause dramatic performance salt-master degradation. See [performance guide]
+(https://docs.saltproject.io/en/latest/topics/tutorials/intro_scale.html#too-many-minions-re-authing)
+for details
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -553350,7 +553354,7 @@ The following options have been added to the master config file:
 \fI\%allow_minion_key_revoke\fP \- This option controls whether a
 minion can request that the master revoke its key. When \fBTrue\fP, a minion
 can request a key revocation and the master will comply. If it is \fBFalse\fP,
-the key will not be revoked by the msater.
+the key will not be revoked by the master.
 .IP \(bu 2
 \fBrequire_minion_sign_messages\fP \- This requires that minions
 cryptographically sign the messages they publish to the master. If minions
