@@ -43,10 +43,7 @@ def pyobjects_template():
 
 @pytest.mark.slow_test
 def test_opts_and_sls_access(pyobjects_template):
-    context = {
-               "passed_owner": "root",
-               "passed_group": "root"
-              }
+    context = {"passed_owner": "root", "passed_group": "root"}
 
     ret = pyobjects.render(pyobjects_template, sls="pyobj.runtest", context=context)
     assert ret == OrderedDict(
