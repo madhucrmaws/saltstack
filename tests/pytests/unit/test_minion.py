@@ -1233,12 +1233,12 @@ async def test_minion_manager_async_stop(io_loop, minion_opts, tmp_path):
             ret = event.get_event(tag="test_event", wait=0.3)
             if ret:
                 break
-            await salt.ext.tornado.gen.sleep(0.3)
+            await tornado.gen.sleep(0.3)
     assert "key" in ret
     assert ret["key"] == "value"
 
     # Sleep to allow stop_async to complete
-    await salt.ext.tornado.gen.sleep(5)
+    await tornado.gen.sleep(5)
 
     # Ensure stop_async has been called
     minion.destroy.assert_called_once()
