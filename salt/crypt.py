@@ -1637,6 +1637,13 @@ class SAuth(AsyncAuth):
 
         return self.handle_signin_response(sign_in_payload, payload)
 
+    def invalidate(self):
+        if self.authenticated:
+            del self._authenticate_future
+            key = self.__key(self.opts)
+            if key in SAuth.creds_map:
+                del SAuth.creds_map[key]
+
 
 class Crypticle:
     """
